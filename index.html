@@ -489,25 +489,16 @@ button:disabled{cursor:default;opacity:.5}
 
 </style>
 <style>
-#eunday-install-guide{
-  width:min(calc(100% - 28px),410px);padding:19px;
-  max-height:calc(100dvh - 32px);overflow:auto;
-  color:var(--ink);background:var(--paper);border:1px solid var(--paper-edge);
-  border-radius:24px;
+.install-shortcut{display:grid;justify-items:end;gap:6px;margin-bottom:8px}
+#quick-install-eunday{min-height:36px;font-size:12px;color:var(--accent-dark);background:var(--paper)}
+.install-help{
+  width:100%;padding:9px 11px;color:var(--ink);background:var(--paper);
+  border:1px solid var(--paper-edge);border-radius:12px;font-size:13px;line-height:1.55;
 }
-#eunday-install-guide .install-guide-heading{
-  display:flex;gap:11px;align-items:center;margin-bottom:14px;
-}
-#eunday-install-guide .install-guide-heading img{border-radius:13px;flex:none}
-#eunday-install-guide h2{font-size:19px;color:var(--accent-dark)}
-#eunday-install-guide section{
-  padding:12px;margin-top:9px;border-radius:14px;background:var(--soft);
-}
-#eunday-install-guide h3{margin:0 0 4px;font-size:15px;color:var(--accent-dark)}
-#eunday-install-guide p{font-size:14px;line-height:1.55}
-#eunday-install-guide form{margin-top:14px}
-#eunday-install-guide form button{width:100%;min-height:44px}
-#show-install-guide{margin:0 0 0 4px}
+.install-help p+p{margin-top:4px}
+.install-setting-guide{margin-top:8px}
+.install-setting-guide summary{cursor:pointer;width:fit-content}
+.install-setting-guide .install-help{margin-top:6px}
 
 </style>
 </head>
@@ -529,6 +520,14 @@ button:disabled{cursor:default;opacity:.5}
   <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
   <div id="reminder-banner" class="reminder-banner" hidden><strong id="reminder-text"></strong><button class="today" id="dismiss-reminder">닫기</button></div>
   <section id="calendar-page" class="page">
+<div id="eunday-install-guide" class="install-shortcut" hidden>
+  <button id="quick-install-eunday" class="today" type="button" aria-expanded="false" aria-controls="inline-install-help">홈 화면에 추가</button>
+  <div id="inline-install-help" class="install-help" hidden>
+    <p><b>안드로이드 Chrome</b> · ⋮ → 앱 설치 (또는 홈 화면에 추가 → 설치)</p>
+    <p><b>아이폰 Safari</b> · 공유 → 홈 화면에 추가 → 추가</p>
+  </div>
+</div>
+
     <div class="dashboard">
       <div class="calendar-cover" id="calendar-cover">
         <div class="hero">
@@ -620,7 +619,13 @@ button:disabled{cursor:default;opacity:.5}
     </form>
     <h3>홈 화면 설치</h3>
     <button id="install-eunday" class="today" type="button">은교데이 설치</button>
-    <button id="show-install-guide" class="today" type="button">설치 방법 보기</button>
+    <details class="install-setting-guide">
+      <summary class="today">설치 방법 보기</summary>
+      <div class="install-help">
+        <p><b>안드로이드 Chrome</b> · ⋮ → 앱 설치 (또는 홈 화면에 추가 → 설치)</p>
+        <p><b>아이폰 Safari</b> · 공유 → 홈 화면에 추가 → 추가</p>
+      </div>
+    </details>
     <p id="install-note" class="muted" role="status">안드로이드는 Chrome 메뉴에서 앱 설치를 선택하세요. 아이폰은 Safari의 공유 메뉴에서 홈 화면에 추가를 선택하세요.</p>
     <h3>데이터 관리</h3>
     <div class="data-actions"><button id="backup" class="today" type="button">JSON 백업</button><label class="today restore-label">JSON 복원<input id="restore" type="file" class="sr-only" accept=".json,application/json"></label><button id="reset-data" class="danger" type="button">데이터 초기화</button></div>
@@ -1896,38 +1901,49 @@ status(storageMessage);
 checkReminders();
 setInterval(checkReminders, 15000);
 
+function showEundayWelcome() {
+  const welcome = document.getElementById('eunday-welcome');
+  const welcomeKey = 'eunday-welcome-seen';
+  if (typeof welcome?.showModal === 'function') {
+    try {
+      if (!localStorage.getItem(welcomeKey)) {
+        welcome.addEventListener('close', () => {
+          try { localStorage.setItem(welcomeKey, '1'); }
+          catch { /* Storage failure must not prevent use. */ }
+        }, { once: true });
+        welcome.showModal();
+      }
+    } catch { /* The calendar remains usable if storage is blocked. */ }
+  }
+}
+
 (() => {
   const button = document.getElementById('install-eunday');
+  const shortcut = document.getElementById('quick-install-eunday');
+  const shortcutRow = document.getElementById('eunday-install-guide');
+  const inlineHelp = document.getElementById('inline-install-help');
   const note = document.getElementById('install-note');
   const installed = matchMedia('(display-mode: standalone)');
   let promptEvent;
-  const help = '안드로이드는 Chrome 메뉴에서 앱 설치를 선택하세요. 아이폰은 Safari의 공유 메뉴에서 홈 화면에 추가를 선택하세요.';
+  const help = '안드로이드는 Chrome에서 앱 설치, 아이폰은 Safari에서 홈 화면에 추가를 선택하세요.';
 
   function showInstalled() {
     button.hidden = true;
+    shortcutRow.hidden = true;
     note.textContent = '은교데이를 앱으로 사용 중이에요.';
   }
   if (installed.matches || navigator.standalone === true) {
     showInstalled();
-    const welcome = document.getElementById('eunday-welcome');
-    const welcomeKey = 'eunday-welcome-seen';
-    if (typeof welcome?.showModal === 'function') {
-      try {
-        if (!localStorage.getItem(welcomeKey)) {
-          welcome.addEventListener('close', () => {
-            try { localStorage.setItem(welcomeKey, '1'); }
-            catch { /* Storage failure must not prevent use. */ }
-          }, { once: true });
-          welcome.showModal();
-        }
-      } catch { /* The calendar remains usable if storage is blocked. */ }
-    }
+    showEundayWelcome();
+  } else {
+    shortcutRow.hidden = false;
   }
 
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     promptEvent = event;
     button.hidden = false;
+    shortcut.textContent = '앱 설치';
     note.textContent = '이 기기의 홈 화면에 은교데이를 설치할 수 있어요.';
   });
   window.addEventListener('appinstalled', () => {
@@ -1937,24 +1953,35 @@ setInterval(checkReminders, 15000);
   installed.addEventListener?.('change', event => {
     if (event.matches) showInstalled();
   });
-  button.addEventListener('click', async () => {
+
+  function toggleInlineHelp() {
+    inlineHelp.hidden = !inlineHelp.hidden;
+    shortcut.setAttribute('aria-expanded', String(!inlineHelp.hidden));
+  }
+
+  async function requestInstall(fallback) {
     if (!promptEvent) {
-      note.textContent = help;
+      fallback();
       return;
     }
     const request = promptEvent;
     promptEvent = undefined;
+    shortcut.textContent = '홈 화면에 추가';
     try {
       await request.prompt();
       const { outcome } = await request.userChoice;
       if (outcome === 'accepted') {
         button.hidden = true;
-        note.textContent = '설치를 요청했어요. 홈 화면에서 은교데이를 열어 주세요.';
-      } else note.textContent = help;
-    } catch {
-      note.textContent = help;
-    }
-  });
+        shortcutRow.hidden = true;
+        note.textContent = '홈 화면에서 은교데이를 열어 주세요.';
+        return;
+      }
+    } catch { /* Keep installation guidance available. */ }
+    fallback();
+  }
+
+  button.addEventListener('click', () => requestInstall(() => { note.textContent = help; }));
+  shortcut.addEventListener('click', () => requestInstall(toggleInlineHelp));
 
   if ('serviceWorker' in navigator && window.isSecureContext) {
     window.addEventListener('load', () => {
@@ -1963,46 +1990,10 @@ setInterval(checkReminders, 15000);
       });
     });
   } else if (!installed.matches) {
-    note.textContent = '설치하려면 압축을 푼 파일을 모두 HTTPS 사이트에 올린 뒤 그 주소에서 열어 주세요.';
+    note.textContent = '설치하려면 배포 파일을 HTTPS 사이트에 올린 뒤 그 주소에서 열어 주세요.';
   }
 })();
 
-</script>
-<dialog id="eunday-install-guide" aria-labelledby="install-guide-title">
-  <div class="install-guide-heading">
-    <img src="./icon-192.png" width="52" height="52" alt="">
-    <h2 id="install-guide-title">은교데이 웹앱 설치 방법</h2>
-  </div>
-  <section aria-labelledby="install-guide-android">
-    <h3 id="install-guide-android">안드로이드 · Chrome</h3>
-    <p>오른쪽 위 <b>⋮</b> → <b>앱 설치</b>를 눌러요. <b>홈 화면에 추가</b>가 보이면 그 메뉴에서 <b>설치</b>를 선택해요.</p>
-  </section>
-  <section aria-labelledby="install-guide-ios">
-    <h3 id="install-guide-ios">아이폰 · Safari</h3>
-    <p><b>공유</b> → <b>홈 화면에 추가</b> → <b>추가</b>를 눌러요. <b>웹 앱으로 열기</b>가 보이면 켜 둬요.</p>
-  </section>
-  <form method="dialog"><button class="primary" autofocus>달력 보기</button></form>
-</dialog>
-<script>
-(() => {
-  const guide = document.getElementById('eunday-install-guide');
-  const guideButton = document.getElementById('show-install-guide');
-  if (!guide || typeof guide.showModal !== 'function') return;
-
-  const key = 'eunday-install-guide-seen';
-  guide.addEventListener('close', () => {
-    try { localStorage.setItem(key, '1'); }
-    catch { /* The calendar works when browser storage is unavailable. */ }
-  });
-  guideButton?.addEventListener('click', () => {
-    if (!guide.open) guide.showModal();
-  });
-
-  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
-  try {
-    if (!localStorage.getItem(key)) guide.showModal();
-  } catch { /* Keep manual access when storage is unavailable. */ }
-})();
 
 </script>
 </body>
