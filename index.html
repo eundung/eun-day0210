@@ -52,8 +52,6 @@ main{width:100%;max-width:1370px;margin:auto auto 0;padding:32px clamp(18px,4vw,
 .dots{position:absolute;bottom:4px;display:flex;gap:3px}
 .dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--dot);flex:none}
 .dots .dot{width:4px;height:4px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 13px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:5px}
 .day-caption{font-size:12px;color:var(--muted);margin-bottom:5px}
 .empty{text-align:center;background:var(--bg);color:var(--muted);border-radius:15px;margin-top:18px;padding:25px 10px}
 .empty svg{display:block;margin:0 auto 10px;color:var(--accent);width:25px;height:25px}
@@ -136,7 +134,6 @@ body{background:radial-gradient(ellipse at top right,var(--rose-light),transpare
 .date-button{font-family:Georgia,serif;font-size:17px}
 .date-button[aria-pressed=true]{background:var(--rose-light)}
 .calendar-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:11px}
-.calendar-footer .legend{padding-top:0;border:0}
 .calendar-footer .today{flex:none;font-size:12px}
 .day-card{margin-top:38px}
 dialog::backdrop{background:#44223377;backdrop-filter:blur(4px)}
@@ -174,10 +171,6 @@ dialog .category-option{margin:0;cursor:pointer}
 .hero{background:radial-gradient(ellipse at 32% 28%,var(--hero-glow,#fff8e9),transparent 55%),linear-gradient(115deg,var(--season,var(--hero-start,#f3c5d5)),var(--hero-end,#e7a4b5))}
 .hero .hero-month-label{font-size:13px;letter-spacing:.08em}
 .hero-copy{z-index:1}
-.calendar-side{display:grid;gap:13px}
-.day-summary p,.day-summary ul,.dday-card #dday-list,.agenda-view p{margin-top:9px}
-.day-summary ul{padding-left:18px}
-.day-summary li{margin-block:5px}
 .calendar-tools,.month-jump,.data-actions,.task-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .calendar-tools{justify-content:space-between;margin-top:11px}
 .calendar-tools select,.calendar-tools input{width:auto;max-width:100%;padding:5px}
@@ -218,7 +211,6 @@ dialog .category-option{margin:0;cursor:pointer}
 [data-theme=dark] .calendar-card,[data-theme=dark] .day-card,[data-theme=dark] dialog{box-shadow:0 8px 24px #0004}
 [data-theme=dark] .month-label h2,[data-theme=dark] .month-label p,[data-theme=dark] .hero-copy{color:var(--ink)}
 [data-theme=dark] .form-actions .primary{background:var(--accent)}
-[data-theme=dark] .day-summary,[data-theme=dark] .dday-card{background:var(--paper)}
 @keyframes paper-in{from{opacity:.6}to{opacity:1}}
 @keyframes button-feedback{50%{transform:scale(.98)}}
 [data-motion=on] .month-change,[data-motion=on] dialog[open],[data-motion=on] .saved-entry{animation:paper-in .24s ease-out}
@@ -262,6 +254,54 @@ button:disabled{cursor:default;opacity:.5}
 [data-theme=cream]{--hero-start:#f4dfc6;--hero-end:#e7c3a3;--hero-glow:#fff8e9}
 [data-theme=dark]{--hero-start:#513641;--hero-end:#3d2935;--hero-glow:#60414d}
 
+.channel-links{display:flex;gap:2px}
+.channel-links a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;border:0;border-radius:0}
+.channel-links a:hover{opacity:.78}
+.channel-icon{position:relative;display:inline-grid;place-items:center;flex:none;width:38px;height:23px}
+.channel-icon--youtube{border-radius:6px;background:#f03}
+.channel-icon--youtube::before{content:"";border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:9px solid white;margin-left:1px}
+.dday-card{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+.dday-card h3{margin:0}
+.dday-card #dday-list,.agenda-view p{margin-top:9px}
+
+.channel-icon--spoon{
+  isolation:isolate;border-radius:6px;
+  background:linear-gradient(#ff7000 8%,#ff6868 47%,#ef51df 100%);
+}
+.channel-icon--spoon::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:#fffefa;
+  clip-path:path("M 4 11.5 C 4 8.2 6.7 6.4 9.7 6.8 C 13.1 7.1 15.2 7 18.1 5 C 20.4 3.4 22.5 3 25.3 3.3 C 30.1 3.8 33.5 7.3 33.5 11.5 C 33.5 16 30.1 19.2 25.3 19.7 C 22.5 20 20.4 19.6 18.1 18 C 15.2 16 13.1 15.9 9.7 16.2 C 6.7 16.6 4 14.8 4 11.5 Z");
+}
+.channel-icon--spoon span{color:#e85100;font:900 8px/1 Arial,sans-serif;letter-spacing:-.25px}
+
+
+.month-emoji{display:inline-block;margin-inline-start:5px;font-style:normal;font-size:.85em}
+.date-emoji{margin-inline-end:1px;font-size:.95em}
+
+
+
+
+.anniversary-day .date-button,.anniversary-label{color:var(--accent-dark)}
+.date-meta.anniversary-label{white-space:normal;overflow-wrap:anywhere;line-height:1.2;font-weight:700}
+
+
+.quick-event{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:9px;margin-top:14px}
+.quick-event input{min-height:44px;border-radius:999px;padding-inline:14px;font-size:16px}
+.quick-event button{width:44px;height:44px;padding:0;border-radius:50%}
+.quick-event button svg{width:24px;height:24px}
+@media(max-width:760px){
+  .shell{--bottom-nav-height:calc(67px + env(safe-area-inset-bottom))}
+  .sidebar{height:var(--bottom-nav-height)}
+  .sidebar nav button{line-height:16px}
+  main:has(#calendar-page:not([hidden])){padding-bottom:calc(var(--bottom-nav-height) + 80px)}
+  .quick-event{
+    position:fixed;inset:auto 0 var(--bottom-nav-height);z-index:2;margin:0;
+    padding:9px 15px;background:var(--paper);border-top:1px solid var(--line);
+    box-shadow:0 -5px 18px #71314714;
+  }
+  #day-title{scroll-margin-bottom:calc(var(--bottom-nav-height) + 82px)}
+}
+
 </style>
 </head>
 <body>
@@ -276,7 +316,9 @@ button:disabled{cursor:default;opacity:.5}
   </nav>
 </aside>
 <main>
-  <header class="top"><h1 id="page-title">달력</h1><button class="primary" id="new-event"><span data-icon="plus"></span> 일정 추가</button></header>
+  <header class="top" id="page-header" hidden>
+    <h1 id="page-title" class="sr-only">달력</h1>
+  </header>
   <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
   <div id="reminder-banner" class="reminder-banner" hidden><strong id="reminder-text"></strong><button class="today" id="dismiss-reminder">닫기</button></div>
   <section id="calendar-page" class="page">
@@ -299,15 +341,23 @@ button:disabled{cursor:default;opacity:.5}
         <div class="calendar-grid" id="calendar-grid"></div>
         <div id="agenda-view" class="agenda-view" hidden></div>
         <p id="holiday-note" class="muted" hidden></p>
-        <div class="calendar-footer"><div class="legend" id="legend"></div><button class="today" id="today">오늘</button></div>
+        <div class="calendar-footer">
+          <div id="channel-links" class="channel-links" role="group" aria-label="은교 채널">
+            <a href="https://www.youtube.com/@%EC%9D%80%EA%B5%90%EC%9E%89" target="_blank" rel="noopener noreferrer" aria-label="유튜브"><span class="channel-icon channel-icon--youtube" aria-hidden="true"></span></a>
+            <a href="https://www.spooncast.net/kr/channel/7535506/tab/home" target="_blank" rel="noopener noreferrer" aria-label="스푼라디오"><span class="channel-icon channel-icon--spoon" aria-hidden="true"><span>Spoon</span></span></a>
+          </div>
+          <button class="today" id="today">오늘</button>
+        </div>
       </section>
-      <div class="calendar-side">
-      <section class="card day-card">
-        <div class="card-header"><div><p class="day-caption">선택한 날짜</p><h2 id="day-title"></h2></div><button class="icon-button" id="day-add" aria-label="선택한 날짜에 일정 추가" data-icon="plus"></button></div>
-        <div id="day-events"></div>
-      </section>
-      <section class="card day-summary"><h2>오늘의 은교데이</h2><div id="today-summary"></div></section>
-      <section class="card dday-card"><div class="card-header"><h2>D-DAY</h2><button class="icon-button" type="button" id="new-dday" aria-label="D-DAY 추가" data-icon="plus"></button></div><div id="dday-list"></div></section>
+      <div class="day-column" id="day-column">
+        <section class="card day-card" id="day-card">
+          <div class="card-header"><div><p class="day-caption">선택한 날짜</p><h2 id="day-title" tabindex="-1"></h2></div></div>
+          <div id="day-events"></div>
+          <form id="quick-event" class="quick-event">
+            <input id="quick-title" type="text" maxlength="100" enterkeyhint="done" autocomplete="off" aria-label="선택한 날짜에 일정 추가">
+            <button id="event-details" type="button" class="primary" aria-label="새 일정 상세 입력" data-icon="plus"></button>
+          </form>
+        </section>
       </div>
     </div>
   </section>
@@ -322,6 +372,7 @@ button:disabled{cursor:default;opacity:.5}
     <label class="setting"><span>날짜별로 보기</span><input id="task-filter" type="date" aria-label="마감일 필터"></label>
     <ul id="tasks-list"></ul>
     <details id="done-tasks"><summary>완료한 할 일 <span id="done-count"></span></summary><ul id="done-list"></ul><button id="clear-done" class="danger" type="button">완료 항목 삭제</button></details>
+    <section class="dday-card"><div class="card-header"><h3>D-DAY</h3><button class="icon-button" type="button" id="new-dday" aria-label="D-DAY 추가" data-icon="plus"></button></div><div id="dday-list"></div></section>
   </section>
   <section id="diary-page" class="page card subpage" hidden>
     <h2>나의 감성 다이어리</h2>
@@ -361,7 +412,7 @@ button:disabled{cursor:default;opacity:.5}
 </div>
 <dialog id="event-dialog">
   <form id="event-form">
-    <div class="card-header"><h2 id="form-title">일정 추가</h2><button type="button" id="close-dialog" class="icon-button" aria-label="닫기" data-icon="close"></button></div>
+    <div class="card-header"><h2 id="form-title">새 일정</h2><button type="button" id="close-dialog" class="icon-button" aria-label="닫기" data-icon="close"></button></div>
     <label>일정 제목<input name="title" placeholder="예: 라디오 방송" required maxlength="100"></label>
     <div class="form-row"><label>시작 날짜<input type="date" name="date" required min="0001-01-01" max="9999-12-31"></label><label>종료 날짜<input type="date" name="endDate" required min="0001-01-01" max="9999-12-31"></label></div>
     <div class="form-row" id="event-times"><label>시작 시간<input type="time" name="time"></label><label>종료 시간<input type="time" name="endTime"></label></div>
@@ -482,6 +533,7 @@ function normalize(source, strict = false, requireLists = strict) {
       minutes: Number.isInteger(entry.minutes) ? Math.max(0, Math.min(10080, entry.minutes)) : 0
     };
   });
+  result.events = result.events.filter((event) => !isOldFeaturedEvent(event));
   result.tasks = records('tasks', (entry) => clean(entry.title).trim() && ({
     ...base(entry), done: entry.done === true, due: validDate(entry.due) ? entry.due : '', important: entry.important === true
   }));
@@ -496,16 +548,27 @@ function normalize(source, strict = false, requireLists = strict) {
   }));
   return result;
 }
+function isOldFeaturedEvent(event) {
+  // Remove only the two untouched presets from the previous calendar export.
+  const preset = (event.id === 'eunday-anniversary-7' && event.title === '은교 7주년' &&
+    event.date === '2027-02-11' && event.category === 'anniversary' && event.repeat === 'none') ||
+    (event.id === 'eunday-birthday' && event.title === '은교 생일' &&
+    event.date === '2026-09-10' && event.category === 'birthday' && event.repeat === 'yearly');
+  return preset && event.allDay && event.important && event.endDate === event.date &&
+    !event.time && !event.endTime && !event.memo && !event.until && !event.reminder &&
+    !event.days.length && !event.skip.length;
+}
 let state;
 let storageMessage = '';
 let protectStorage = false;
 try {
   const current = localStorage.getItem(storageKey);
   const legacy = current === null ? localStorage.getItem('eunday-v1') : null;
-  state = current !== null || legacy !== null ? normalize(JSON.parse(current ?? legacy), true, false) : blank();
-  if (legacy !== null) {
+  const saved = JSON.parse(current ?? legacy ?? 'null');
+  state = current !== null || legacy !== null ? normalize(saved, true, false) : blank();
+  if (legacy !== null || saved?.featuredDatesAdded === true) {
     try { localStorage.setItem(storageKey, JSON.stringify(state)); }
-    catch { storageMessage = '기존 자료를 불러왔어요. 저장 공간을 확인하거나 백업을 내려받아 주세요.'; }
+    catch { storageMessage = '달력을 불러왔어요. 저장 공간을 확인하거나 백업을 내려받아 주세요.'; }
   }
 } catch {
   state = blank();
@@ -544,7 +607,7 @@ function rawBackup() {
   try { return localStorage.getItem(storageKey) ?? localStorage.getItem('eunday-v1'); }
   catch { return null; }
 }
-const eventSignature = (event) => JSON.stringify(Object.fromEntries(Object.entries(event).filter(([k]) => k !== 'id')));
+const eventSignature = (event) => JSON.stringify(event, Object.keys(event).filter((key) => key !== 'id').sort());
 function mergedBackup(incoming) {
   const next = { ...state, ...incoming, categoryEdits: { ...state.categoryEdits, ...incoming.categoryEdits } };
   for (const key of ['events', 'tasks', 'ddays', 'diaries']) {
@@ -626,6 +689,11 @@ const currentDay = () => dateKey(new Date());
 const selectedKey = () => dateKey(selected);
 const dateLabel = (key) => fullDate.format(dateFromKey(key));
 const categoryList = () => ({ ...categories, ...state.categoryEdits });
+const monthlyEmoji = ['❄️', '💝', '🌱', '🌸', '💐', '🫧', '🏖️', '🍉', '🍎', '🎃', '📖', '🎄'];
+const categoryEmoji = {
+  broadcast: '🎙️', personal: '💗', pet: '🐾', anniversary: '🎁', other: '✨',
+  appointment: '☕', hospital: '🩹', travel: '🧳', birthday: '🎂', rest: '🌙'
+};
 const categoryInfo = (key) => state.categoryEdits[key] || categories[key] || categories.other;
 const minDay = ordinal('0001-01-01');
 const maxDay = ordinal('9999-12-31');
@@ -654,7 +722,6 @@ function renderCategories() {
   const chosen = picker.value;
   picker.replaceChildren(new Option('새 분류', ''));
   byId('category').replaceChildren();
-  byId('legend').replaceChildren();
   for (const [key, [label]] of Object.entries(categoryList())) {
     picker.add(new Option(label, key));
     const option = element('label', 'category-option');
@@ -666,9 +733,6 @@ function renderCategories() {
     pill.append(dot(key), label);
     option.append(radio, pill);
     byId('category').append(option);
-    const item = element('span');
-    item.append(dot(key), label);
-    byId('legend').append(item);
   }
   picker.value = chosen in categoryList() ? chosen : '';
 }
@@ -680,6 +744,13 @@ function empty(text) {
 }
 function holidayAt(key) {
   return state.holidays ? publicHolidays[key] || '' : '';
+}
+
+function anniversaryAt(key, includeYear = false) {
+  const years = Number(key.slice(0, 4)) - 2020;
+  if (years > 0 && key.endsWith('-02-11')) return '은교 방송 기념일' + (includeYear ? ' · ' + years + '주년' : '');
+  if (key >= '2026-09-10' && key.endsWith('-09-10')) return '은교 생일';
+  return '';
 }
 
 function* occurrences(event, from, to) {
@@ -755,7 +826,9 @@ function renderCalendar(focusKey) {
   const monthName = englishMonth.format(month);
   byId('month-title').textContent = year + '. ' + String(index + 1).padStart(2, '0');
   byId('month-title').setAttribute('aria-label', year + '년 ' + (index + 1) + '월');
-  byId('month-name').textContent = monthName;
+  const monthRibbon = byId('month-name');
+  monthRibbon.textContent = monthName;
+  monthRibbon.append(element('span', 'month-emoji', monthlyEmoji[index]));
   byId('hero-month-label').textContent = year + '년 ' + (index + 1) + '월 · ' + monthName;
   byId('jump-year').value = year;
   byId('jump-month').value = index;
@@ -782,7 +855,6 @@ function renderCalendar(focusKey) {
   if (mode === 'month') renderMonth(year, index, key, today, focusKey);
   else renderAgenda(mode);
   renderDay();
-  renderSummary();
 }
 function renderMonth(year, index, key, today, focusKey) {
   calendar.replaceChildren();
@@ -809,13 +881,16 @@ function renderMonth(year, index, key, today, focusKey) {
     const dayKey = dateKey(date);
     const entries = byDay[day - 1].sort((a, b) => a.time.localeCompare(b.time) || eventOrder(a, b));
     const holiday = holidayAt(dayKey);
+    const anniversary = anniversaryAt(dayKey);
     const diary = state.diaries.find((entry) => entry.date === dayKey);
-    const control = button(String(day), () => selectDate(date, dayKey), 'date-button');
-    const label = [accessibleDate.format(date), holiday, entries.length + '개 일정', diary ? '일기 있음' : ''].filter(Boolean);
+    const control = button(String(day), () => showDay(date, dayKey), 'date-button');
+    const label = [accessibleDate.format(date), holiday, anniversary, entries.length + '개 일정', diary ? '일기 있음' : ''].filter(Boolean);
     control.setAttribute('aria-label', label.join(', '));
     control.setAttribute('aria-pressed', String(dayKey === key));
+    control.setAttribute('aria-controls', 'day-card');
     if (dayKey === today) control.setAttribute('aria-current', 'date');
     if (holiday) cell.classList.add('holiday');
+    if (anniversary) cell.classList.add('anniversary-day');
     cell.append(control);
     if (entries.length && state.display === 'dots') {
       const dots = element('span', 'dots');
@@ -824,21 +899,22 @@ function renderMonth(year, index, key, today, focusKey) {
     }
     const previews = element('div', 'date-previews');
     if (holiday) previews.append(element('span', 'date-meta', holiday));
+    if (anniversary) previews.append(element('span', 'date-meta anniversary-label', anniversary));
     if (diary) previews.append(element('span', 'date-meta', [moodIcons[moods.indexOf(diary.mood)], diary.sticker].filter(Boolean).join(' ') || '✎'));
     if (state.display === 'titles') {
       for (const event of entries.slice(0, 2)) {
-        const preview = button((event.important ? '★ ' : '') + event.title, () => openEvent(event), 'date-preview');
+        const preview = button('', () => openEvent(event), 'date-preview');
+        const emoji = element('span', 'date-emoji', categoryEmoji[event.category] || categoryEmoji.other);
+        emoji.setAttribute('aria-hidden', 'true');
+        preview.append(emoji, (event.important ? '★ ' : '') + event.title);
         preview.style.setProperty('--dot', categoryInfo(event.category)[1]);
         preview.title = event.title;
         previews.append(preview);
       }
     }
-    if (entries.length > 2) previews.append(button('+' + (entries.length - 2) + '개', () => {
-      selectDate(date);
-      byId('day-title').scrollIntoView({ block: 'nearest' });
-    }, 'date-more'));
+    if (entries.length > 2) previews.append(button('+' + (entries.length - 2) + '개', () => showDay(date, dayKey), 'date-more'));
     cell.append(previews);
-    if (dayKey === focusKey) control.focus();
+    if (dayKey === focusKey) control.focus({ preventScroll: true });
   }
 }
 function renderAgenda(mode) {
@@ -863,10 +939,14 @@ function renderAgenda(mode) {
     const key = keyAt(cursor);
     const group = element('section', 'agenda-block');
     const heading = element('div', 'agenda-date');
-    heading.append(element('h3', '', dateLabel(key)), button('선택', () => selectDate(dateFromKey(key))));
+    const dateHeading = element('h3');
+    dateHeading.append(button(dateLabel(key), () => showDay(dateFromKey(key)), 'today'));
+    heading.append(dateHeading);
     group.append(heading);
     const holiday = holidayAt(key);
     if (holiday) group.append(element('p', 'holiday', holiday));
+    const anniversary = anniversaryAt(key, true);
+    if (anniversary) group.append(element('p', 'anniversary-label', anniversary));
     const daily = entries.filter((entry) => entry.start <= cursor && entry.end >= cursor);
     if (!daily.length) group.append(element('p', 'muted', '예정된 일정이 없어요.'));
     populateEvents(group, daily);
@@ -879,44 +959,28 @@ function selectDate(date, focusKey, follow = false) {
   month = localDate(date.getFullYear(), date.getMonth(), 1);
   renderCalendar(focusKey);
 }
+const mobileCalendar = matchMedia('(max-width: 760px)');
+function showDay(date, focusKey) {
+  selectDate(date, focusKey);
+  if (!focusKey) byId('day-title').focus({ preventScroll: true });
+  if (mobileCalendar.matches) byId('day-title').scrollIntoView({ block: 'nearest' });
+}
 function renderDay() {
   const key = selectedKey();
   byId('day-title').textContent = dateLabel(key);
+  const quickTitle = byId('quick-title');
+  quickTitle.placeholder = (selected.getMonth() + 1) + '월 ' + selected.getDate() + '일에 일정 추가';
+  quickTitle.setAttribute('aria-label', quickTitle.placeholder);
   const container = byId('day-events');
   container.replaceChildren();
   const holiday = holidayAt(key);
   if (holiday) container.append(element('p', 'selected-day-note holiday', holiday));
+  const anniversary = anniversaryAt(key, true);
+  if (anniversary) container.append(element('p', 'selected-day-note anniversary-label', anniversary));
   const entries = eventsFor(key).sort((a,b) => a.time.localeCompare(b.time) || eventOrder(a,b));
   if (!entries.length) container.append(empty('오늘은 조금 쉬어가도 괜찮아요.'));
   populateEvents(container, entries);
   container.append(button('이 날짜의 일기', () => { loadDiary(key); location.hash = 'diary'; }, 'today diary-link'));
-}
-function renderSummary() {
-  const today = currentDay();
-  const now = ordinal(today);
-  const actual = dateFromKey(today);
-  const first = ordinal(dateKey(localDate(actual.getFullYear(), actual.getMonth(), 1)));
-  const last = ordinal(dateKey(localDate(actual.getFullYear(), actual.getMonth() + 1, 0)));
-  const upcoming = entriesBetween(now, now + 30);
-  const box = byId('today-summary');
-  box.replaceChildren(element('p', 'muted', dateLabel(today) + ' · 이번 달 일정 ' + entriesBetween(first, last).length + '개'));
-  const todayEntries = eventsFor(today).sort((a,b) => a.time.localeCompare(b.time));
-  if (todayEntries.length) {
-    const list = element('ul');
-    for (const entry of todayEntries) list.append(element('li', '', [eventTime(entry), entry.title].filter(Boolean).join(' · ')));
-    box.append(list);
-  } else box.append(element('p', 'muted', '오늘의 일정이 비어 있어요.'));
-  const next = upcoming.find((entry) => entry.start > now || (entry.start === now && entry.time && dateFromKey(today).setHours(...entry.time.split(':').map(Number)) > Date.now()));
-  const important = upcoming.find((entry) => entry.important);
-  const close = state.ddays.filter((entry) => entry.date >= today).sort((a,b) => a.date.localeCompare(b.date))[0];
-  const tasks = state.tasks.filter((task) => !task.done && task.due === today);
-  const details = [
-    next && '다가오는 일정 · ' + next.title + ' (' + dateLabel(next.occurrence) + ')',
-    tasks.length && '오늘 할 일 · ' + tasks.map((task) => task.title).join(', '),
-    important && '중요 일정 · ' + important.title,
-    close && '가까운 기념일 · ' + close.title + ' ' + ddayText(close.date)
-  ];
-  for (const line of details.filter(Boolean)) box.append(element('p', 'muted', line));
 }
 function moveMonth(direction) {
   const year = month.getFullYear();
@@ -967,16 +1031,16 @@ weekdays.forEach((name, index) => {
   label.append(control, element('span', '', name));
   byId('weekday-options').append(label);
 });
-function openEvent(event) {
+function openEvent(event, draftTitle = '') {
   form.reset();
   byId('event-error').textContent = '';
   editingEvent = event ?? null;
-  byId('form-title').textContent = event ? '일정 수정' : '일정 추가';
+  byId('form-title').textContent = event ? '일정 수정' : '새 일정';
   byId('delete-event').hidden = !event;
   byId('copy-event').hidden = !event;
   byId('event-scope').hidden = !event || event.repeat === 'none';
   byId('scope').value = 'one';
-  fields.title.value = event?.title ?? '';
+  fields.title.value = event?.title ?? draftTitle;
   fields.date.value = event?.occurrence ?? selectedKey();
   fields.endDate.value = event?.occurrenceEnd ?? fields.date.value;
   fields.category.value = event?.category ?? 'personal';
@@ -989,8 +1053,34 @@ function openEvent(event) {
   if (!dialog.open) dialog.showModal();
   fields.title.focus();
 }
-byId('new-event').addEventListener('click', () => openEvent());
-byId('day-add').addEventListener('click', () => openEvent());
+const quickTitle = byId('quick-title');
+let usingQuickDraft = false;
+quickTitle.addEventListener('input', () => quickTitle.setCustomValidity(''));
+byId('event-details').addEventListener('click', () => {
+  openEvent(null, quickTitle.value.trim());
+  usingQuickDraft = true;
+});
+dialog.addEventListener('close', () => { usingQuickDraft = false; });
+byId('quick-event').addEventListener('submit', (submission) => {
+  submission.preventDefault();
+  const title = quickTitle.value.trim();
+  if (!title) {
+    openEvent();
+    return;
+  }
+  const source = { id: uid(), title, date: selectedKey(), category: 'personal' };
+  const event = normalize({ events: [source] }).events[0];
+  if (state.events.some((entry) => eventSignature(entry) === eventSignature(event))) {
+    quickTitle.setCustomValidity('같은 날짜에 같은 제목의 일정이 이미 있어요.');
+    quickTitle.reportValidity();
+    return;
+  }
+  if (commit({ ...state, events: [...state.events, event] })) {
+    quickTitle.value = '';
+    renderCalendar();
+    status('일정을 저장했어요.');
+  }
+});
 byId('close-dialog').addEventListener('click', () => dialog.close());
 byId('cancel-event').addEventListener('click', () => dialog.close());
 for (const input of [fields.allDay, fields.repeat, fields.reminder, byId('scope')]) input.addEventListener('change', updateEventFields);
@@ -1059,6 +1149,7 @@ form.addEventListener('submit', (submission) => {
     message.textContent = byId('app-status').textContent;
     return;
   }
+  if (usingQuickDraft) quickTitle.value = '';
   dialog.close();
   selectDate(dateFromKey(savedDate));
   byId('day-events').classList.add('saved-entry');
@@ -1075,7 +1166,7 @@ byId('delete-event').addEventListener('click', () => {
   if (commit({ ...state, events })) {
     dialog.close();
     renderCalendar();
-    byId('day-add').focus();
+    byId('event-details').focus();
   } else byId('event-error').textContent = byId('app-status').textContent;
 });
 
@@ -1100,7 +1191,6 @@ function editTask(task) {
 function updateTasks(tasks) {
   if (!commit({ ...state, tasks })) return false;
   renderTasks();
-  renderSummary();
   return true;
 }
 function taskRow(task, group, index) {
@@ -1230,7 +1320,6 @@ ddayForm.addEventListener('submit', (event) => {
   if (commit({ ...state, ddays })) {
     ddayDialog.close();
     renderDdays();
-    renderSummary();
   } else alert(byId('app-status').textContent);
 });
 byId('delete-dday').addEventListener('click', () => {
@@ -1238,7 +1327,6 @@ byId('delete-dday').addEventListener('click', () => {
     if (commit({ ...state, ddays: state.ddays.filter((entry) => entry.id !== ddayEditing.id) })) {
       ddayDialog.close();
       renderDdays();
-      renderSummary();
     } else alert(byId('app-status').textContent);
   }
 });
@@ -1357,8 +1445,10 @@ function showPage() {
     if (control.dataset.page === current) control.setAttribute('aria-current', 'page');
     else control.removeAttribute('aria-current');
   });
-  byId('page-title').textContent = pages[current];
-  byId('new-event').hidden = current !== 'calendar';
+  const title = byId('page-title');
+  title.textContent = pages[current];
+  title.classList.toggle('sr-only', current === 'calendar');
+  byId('page-header').hidden = current === 'calendar';
 }
 document.querySelectorAll('nav button').forEach((control) => {
   control.addEventListener('click', () => { location.hash = control.dataset.page; });
