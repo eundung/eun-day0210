@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "은교데이",
-  "short_name": "은교데이",
-  "description": "월별 일러스트와 함께 쓰는 은교데이 달력",
+  "name": "ek",
+  "short_name": "ek",
+  "description": "월별 일러스트와 함께 쓰는 ek 달력",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbf5f6">
-<title>은교데이 · EUN:DAY</title>
+<title>ek</title>
 <style>
 :root{color-scheme:light;--bg:#fbf6f7;--surface:#fff;--soft:#f9ebef;--line:#f0e4e8;--ink:#3d2932;--muted:#78636c;--accent:#a93863;--accent-dark:#88304f;--corner:23px;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
 [data-theme=lavender]{--bg:#f8f6fc;--soft:#efebf9;--line:#ebe5f4;--accent:#70459e;--accent-dark:#583778}
@@ -469,7 +469,7 @@ button:disabled{cursor:default;opacity:.5}
 <link rel="icon" href="./icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="은교데이">
+<meta name="apple-mobile-web-app-title" content="ek">
 <style>
 #eunday-welcome{
   width:min(calc(100% - 24px),400px);max-height:calc(100dvh - 24px);
@@ -513,7 +513,7 @@ button:disabled{cursor:default;opacity:.5}
 <body>
 <div class="shell">
 <aside class="sidebar">
-  <a class="brand" href="#calendar" data-page="calendar"><span class="brand-icon" data-icon="calendar"></span><span><strong>은교데이</strong><small>EUN:DAY</small></span></a>
+  <a class="brand" href="#calendar" data-page="calendar"><span class="brand-icon" data-icon="calendar"></span><span><strong>ek</strong></span></a>
   <nav aria-label="주 메뉴">
     <button data-page="calendar"><span data-icon="calendar"></span>달력</button>
     <button data-page="tasks"><span data-icon="check"></span>할 일</button>
@@ -622,7 +622,7 @@ button:disabled{cursor:default;opacity:.5}
     <p id="install-note" class="muted" role="status"></p>
     <h3>데이터 관리</h3>
     <div class="data-actions"><button id="backup" class="today" type="button">JSON 백업</button><label class="today restore-label">JSON 복원<input id="restore" type="file" class="sr-only" accept=".json,application/json"></label><button id="reset-data" class="danger" type="button">데이터 초기화</button></div>
-    <p class="muted">은교데이 V2.0 · 자료는 이 브라우저에 저장돼요.</p>
+    <p class="muted">ek V2.0 · 자료는 이 브라우저에 저장돼요.</p>
   </section>
 </main>
 </div>
@@ -684,7 +684,7 @@ button:disabled{cursor:default;opacity:.5}
 <dialog id="eunday-install-guide" aria-labelledby="install-guide-title">
   <div class="install-guide-heading">
     <img src="./icon-192.png" width="52" height="52" alt="">
-    <h2 id="install-guide-title">은교데이 웹앱 설치 방법</h2>
+    <h2 id="install-guide-title">ek 웹앱 설치 방법</h2>
   </div>
   <section aria-labelledby="install-guide-android">
     <h3 id="install-guide-android">안드로이드 · Chrome</h3>
@@ -742,7 +742,7 @@ const blank = () => ({
   firstDay: 0, theme: 'rose', seasonal: false, seasonalChosen: false, holidays: true, motion: true, notifications: false, display: 'titles'
 });
 function normalize(source, strict = false, requireLists = strict) {
-  if (!object(source) || (own(source, 'version') && ![1, 2].includes(source.version))) throw new Error('지원하는 은교데이 백업 파일이 아니에요.');
+  if (!object(source) || (own(source, 'version') && ![1, 2].includes(source.version))) throw new Error('지원하는 ek 백업 파일이 아니에요.');
   if (requireLists && (!Array.isArray(source.events) || !Array.isArray(source.tasks))) throw new Error('백업에 일정과 할 일 목록이 필요해요.');
   const result = blank();
   result.firstDay = source.firstDay === 1 ? 1 : 0;
@@ -860,7 +860,7 @@ function downloadBackup(data, label) {
   const url = URL.createObjectURL(new Blob([typeof data === 'string' ? data : JSON.stringify(data, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'eunday-' + label + '-' + dateKey(new Date()) + '.json';
+  link.download = 'ek-' + label + '-' + dateKey(new Date()) + '.json';
   document.body.append(link);
   link.click();
   link.remove();
@@ -1823,7 +1823,7 @@ byId('restore').addEventListener('change', async (event) => {
   } catch (error) { status(error.message); }
 });
 byId('reset-data').addEventListener('click', () => {
-  if (!confirm('이 브라우저의 은교데이 V2 일정, 할 일, 일기와 설정을 초기화할까요?')) return;
+  if (!confirm('이 브라우저의 ek V2 일정, 할 일, 일기와 설정을 초기화할까요?')) return;
   if (prompt('계속하려면 초기화 를 입력해 주세요.') !== '초기화') return;
   downloadBackup(rawBackup() ?? state, 'before-reset');
   if (commit(blank(), true)) {
@@ -1884,7 +1884,7 @@ function checkReminders() {
     const label = event.title + ' · ' + event.occurrence + (eventTime(event) ? ' ' + eventTime(event) : '');
     activeAlerts.push(label);
     if (notificationPermission === 'granted' && document.hidden) {
-      try { new Notification('은교데이 일정 알림', { body: label, tag: id }); }
+      try { new Notification('ek 일정 알림', { body: label, tag: id }); }
       catch { /* In-app reminder remains available on mobile browsers. */ }
     }
   }
@@ -1940,7 +1940,7 @@ function showEundayWelcome() {
   function showInstalled() {
     if (guide.open) guide.close();
     button.hidden = true;
-    note.textContent = '은교데이를 앱으로 사용 중이에요.';
+    note.textContent = 'ek를 앱으로 사용 중이에요.';
   }
 
   if (typeof guide.showModal === 'function') {
@@ -1976,7 +1976,7 @@ function showEundayWelcome() {
       });
     });
   } else if (!isInstalled()) {
-    note.textContent = '설치하려면 HTTPS로 공개된 은교데이 주소를 열어 주세요.';
+    note.textContent = '설치하려면 HTTPS로 공개된 ek 주소를 열어 주세요.';
   }
 })();
 
