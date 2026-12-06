@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const index = new URL('index.html', scope).href;
 const cachePrefix = 'eunday-pwa:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'f6c266a958dabdbe';
+const cacheName = cachePrefix + '3dc422afeadc6e57';
 const assets = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png']
   .map(path => new URL(path, scope).href);
 

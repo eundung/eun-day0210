@@ -490,7 +490,7 @@ button:disabled{cursor:default;opacity:.5}
 </style>
 <style>
 .install-shortcut{display:grid;justify-items:end;gap:6px;margin-bottom:8px}
-#quick-install-eunday{min-height:36px;font-size:12px;color:var(--accent-dark);background:var(--paper)}
+#quick-install-eunday{min-height:44px;font-size:12px;color:var(--accent-dark);background:var(--paper)}
 .install-help{
   width:100%;padding:9px 11px;color:var(--ink);background:var(--paper);
   border:1px solid var(--paper-edge);border-radius:12px;font-size:13px;line-height:1.55;
@@ -520,14 +520,6 @@ button:disabled{cursor:default;opacity:.5}
   <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
   <div id="reminder-banner" class="reminder-banner" hidden><strong id="reminder-text"></strong><button class="today" id="dismiss-reminder">닫기</button></div>
   <section id="calendar-page" class="page">
-<div id="eunday-install-guide" class="install-shortcut" hidden>
-  <button id="quick-install-eunday" class="today" type="button" aria-expanded="false" aria-controls="inline-install-help">홈 화면에 추가</button>
-  <div id="inline-install-help" class="install-help" hidden>
-    <p><b>안드로이드 Chrome</b> · ⋮ → 앱 설치 (또는 홈 화면에 추가 → 설치)</p>
-    <p><b>아이폰 Safari</b> · 공유 → 홈 화면에 추가 → 추가</p>
-  </div>
-</div>
-
     <div class="dashboard">
       <div class="calendar-cover" id="calendar-cover">
         <div class="hero">
@@ -536,6 +528,13 @@ button:disabled{cursor:default;opacity:.5}
         </div>
       <section class="card calendar-card" aria-label="월간 달력">
         <div class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="eunday-install-guide" class="install-shortcut" hidden>
+          <button id="quick-install-eunday" class="today" type="button" aria-expanded="false" aria-controls="inline-install-help">홈 화면에 추가</button>
+          <div id="inline-install-help" class="install-help" hidden>
+            <p><b>안드로이드 Chrome</b> · ⋮ → 앱 설치 (또는 홈 화면에 추가 → 설치)</p>
+            <p><b>아이폰 Safari</b> · 공유 → 홈 화면에 추가 → 추가</p>
+          </div>
+        </div>
         <div class="month-header">
           <button class="icon-button" id="prev" aria-label="이전 달" data-icon="left"></button>
             <details class="calendar-options">
